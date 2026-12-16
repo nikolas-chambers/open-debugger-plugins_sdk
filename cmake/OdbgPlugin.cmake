@@ -36,6 +36,7 @@ function(add_odbg_plugin name)
         # carries the plugin repos as submodules). Link the target itself, so
         # CMake orders the build and follows the exe wherever it lands.
         target_link_libraries(${name} PRIVATE odbg)
+        add_dependencies(${name} odbg)
         set(out_dir "$<TARGET_FILE_DIR:odbg>/plugins")
     else()
         # Standalone plugin repo: the host is a separate, already-built tree,
